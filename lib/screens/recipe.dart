@@ -1,3 +1,5 @@
+import '../widgets/favorite_button.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -28,7 +30,12 @@ class _RecipeState extends State<Recipe> {
           children: [
             SizedBox(height: 250, child: Photo(m.image)),
             const SizedBox(height: 12),
-            Text(m.name, style: heading),
+            Row(
+              children: [
+                Expanded(child: Text(m.name, style: heading)),
+                FavoriteButton(m),
+              ],
+            ),
             if (m.video.isNotEmpty)
               TextButton.icon(
                 onPressed: () async {

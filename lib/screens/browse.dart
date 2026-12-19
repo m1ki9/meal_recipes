@@ -1,3 +1,6 @@
+import 'favorites_screen.dart';
+import '../widgets/meal_grid.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -65,6 +68,11 @@ class _BrowseState extends State<Browse> {
         title: Text(widget.category ?? 'Categories'),
         actions: [
           IconButton(
+            tooltip: 'Favorites',
+            onPressed: () => open(const FavoritesScreen()),
+            icon: const Icon(Icons.favorite),
+          ),
+          IconButton(
             tooltip: 'Recipe of the day',
             onPressed: () => open(const Recipe()),
             icon: const Icon(Icons.shuffle),
@@ -94,7 +102,7 @@ class _BrowseState extends State<Browse> {
                   : Result(
                       future: meals,
                       retry: () => setState(load),
-                      show: mealGrid,
+                      show: (items) => MealGrid(items),
                     ),
             ),
           ],
@@ -127,42 +135,6 @@ class _BrowseState extends State<Browse> {
               overflow: TextOverflow.ellipsis,
             ),
             onTap: () => open(Browse(category: c.name)),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget mealGrid(List<Meal> list) {
-    if (list.isEmpty) {
-      return empty;
-    }
-    return GridView.builder(
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        childAspectRatio: 0.8,
-      ),
-      itemCount: list.length,
-      itemBuilder: (_, i) {
-        final m = list[i];
-        return Card(
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: () => open(Recipe(id: m.id)),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: Photo(m.image)),
-                Padding(
-                  padding: const EdgeInsets.all(10),
-                  child: Text(
-                    m.name,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
-            ),
           ),
         );
       },
